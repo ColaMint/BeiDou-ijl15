@@ -8,6 +8,7 @@
 #include "BossHP.h"
 #include "HpMpAlert.h"
 #include "PacketDispatcher.h"
+#include "ShopBuyback.h"
 #include "WeatherSystem.h"
 #include "weather.h"
 #include "d3d8to9.h"
@@ -148,6 +149,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 			HookExceptionLogger(true);
 		}
 		HookPacketDispatcher(true);
+		ShopBuyback::ApplyHooks(true);
 		//Hook_get_unknown(true);
 		//Hook_get_resource_object(true); //helper function hooks  //ty teto for helping me get started
 		//Hook_com_ptr_t_IWzProperty__ctor(true);

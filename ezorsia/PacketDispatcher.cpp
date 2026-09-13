@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "PacketDispatcher.h"
+#include "ShopBuyback.h"
 #include "HpMpAlert.h"
 #include "WeatherSystem.h"
 #include "weather.h"
@@ -31,6 +32,9 @@ void __fastcall ProcessPacketHook(void* self, void*, CInPacket* packet) {
 
     const unsigned short opcode = packet->Peek2Public();
     switch (opcode) {
+    case ShopBuyback::kOpcodeMode:
+        ShopBuyback::HandleModePacket(packet);
+        return;
     case kHpMpAlertOpcode:
         HandleHpMpAlertPacket(packet);
         return;
@@ -46,6 +50,12 @@ void __fastcall ProcessPacketHook(void* self, void*, CInPacket* packet) {
         return;
     default:
         break;
+    }
+
+    if (opcode == ShopBuyback::kOpcodeOpenShop) {
+        ShopBuyback::OnBeforeOpenShop();
+        g_processPacket(self, packet);
+        return;
     }
 
     if (opcode >= 0x1D && opcode <= 0x7C && !HasCharacterData()) {

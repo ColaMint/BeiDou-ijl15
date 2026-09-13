@@ -128,6 +128,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClInclude Include="FixIme.h" />
     <ClInclude Include="HpMpAlert.h" />
     <ClInclude Include="PacketDispatcher.h" />
+    <ClInclude Include="ShopBuyback.h" />
     <ClInclude Include="WeatherSystem.h" />
     <ClInclude Include="d3d8to9.h" />
     <ClInclude Include="ExceptionLogger.h" />
@@ -187,6 +188,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClCompile Include="Memory.cpp" />
     <ClCompile Include="NMCO.cpp" />
     <ClCompile Include="PacketDispatcher.cpp" />
+    <ClCompile Include="ShopBuyback.cpp" />
     <ClCompile Include="WeatherSystem.cpp" />
     <ClCompile Include="d3d8to9.cpp" />
     <ClCompile Include="ExceptionLogger.cpp" />
