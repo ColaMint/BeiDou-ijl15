@@ -18,6 +18,7 @@
 #include "MapleTVMediaHook.h"
 #include "MissingSoundHook.h"
 #include "LargePetLayerHook.h"
+#include "ShadowPartnerHook.h"
 #include "Logger.h"
 #pragma comment(lib, "ws2_32.lib")
 
@@ -139,6 +140,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 		HookMapleTVMedia(disableMapleTVMedia);
 		HookMissingSoundGuard(skipMissingSounds);
 		HookLargePetLayer(largePetBehindEntities, largePetSizeThreshold);
+		HookShadowPartnerHighestLevel();
 		HookResManCache(
 			resManCacheExpiry, resManRetainTimeMs, resManNameSpaceCacheTimeMs,
 			Client::debug);
