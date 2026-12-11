@@ -179,6 +179,7 @@ UIWindow.img/Shop/TabBuy/disabled/4  <- ButtonDisabled.png
 | `nonStopAttack` | 攻击不停 |
 | `instantTextDisplay` | 对话文字立即显示 |
 | `largePetBehindEntities` / `largePetSizeThreshold` | 将宽或高超过阈值（默认 100 像素）的宠物动作层放到角色、怪物和掉落物后面 |
+| `petEquipMaskGuard` | 拦截超出 v83 宠物装备 128 位适配掩码的下标，防止栈越界写入，默认开启 |
 | `auctionMinPrice` / `auctionMaxPrice` | 拍卖行价格范围 |
 | `auctionTaxFree` | 拍卖行显示卖家未税标价 |
 | `weatherSystem` | 天气系统总开关；关闭时不注入天气/昼夜逻辑，也不处理天气同步封包，默认关闭 |
@@ -275,6 +276,21 @@ FTP 连接入口按客户端原有的失败路径结束，因此不会下载媒�
 启动日志中的 `[FlashCleanup] exportHook=OK` 表示导出追踪已安装；随后出现
 `[FlashCleanup] duplicateCall=REMOVED offset=0x35F0 protectRestored=1 cacheFlushed=1`
 表示修复已应用。
+
+### 宠物装备掩码越界保护
+
+v83 的 `CItemInfo::EQUIPITEM::IsItemSuitedForPet` 使用 `petID % 1000`
+作为栈上 `UINT128` 的位下标，没有检查是否小于 128。新宠物 `5000470`
+产生下标 470，写入对象外第 14 个 DWORD 的 `0x200` 位。在此次现金槽 14 的
+`1802048` 装备检查中，这将返回地址 `0x0077E97B` 改为 `0x0077EB7B`，
+随后把指令中间的字节当成特权指令执行，产生 `0xC0000096`。
+
+默认启用 `[optional] petEquipMaskGuard=true` 后，插件在该检查入口拒绝超出
+掩码容量的宠物下标，走原有的装备不适用路径，避免越界写入。合法下标继续调用
+原函数。此修正不扩展适配列表，也不直接修改服务端背包数据；新宠物专属装备的
+完整支持仍需要扩展旧版掩码机制。启动日志应出现
+`[PetEquipGuard] guard=OK maskBits=128`。
+入口指令不匹配的客户端不会安装此 Hook。设为 `false` 可恢复原行为。
 
 ### 缺失音效保护
 

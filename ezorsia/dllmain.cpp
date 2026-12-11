@@ -18,6 +18,7 @@
 #include "MapleTVMediaHook.h"
 #include "MissingSoundHook.h"
 #include "LargePetLayerHook.h"
+#include "PetEquipGuard.h"
 #include "ShadowPartnerHook.h"
 #include "Logger.h"
 #pragma comment(lib, "ws2_32.lib")
@@ -47,6 +48,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 		bool disableMapleTVMedia = true;
 		bool skipMissingSounds = true;
 		bool largePetBehindEntities = true;
+		bool petEquipMaskGuard = true;
 		int largePetSizeThreshold = 100;
 		if (reader.ParseError() == 0) {
 			Client::m_nGameWidth = reader.GetInteger("general", "width", 1280);
@@ -86,6 +88,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 				"general", "skipMissingSounds", true);
 			largePetBehindEntities = reader.GetBoolean(
 				"optional", "largePetBehindEntities", true);
+			petEquipMaskGuard = reader.GetBoolean("optional", "petEquipMaskGuard", true);
 			largePetSizeThreshold = reader.GetInteger(
 				"optional", "largePetSizeThreshold", 100);
 			Client::imeType = reader.GetInteger("general", "imeType", 1);
@@ -140,6 +143,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 		HookMapleTVMedia(disableMapleTVMedia);
 		HookMissingSoundGuard(skipMissingSounds);
 		HookLargePetLayer(largePetBehindEntities, largePetSizeThreshold);
+		HookPetEquipGuard(petEquipMaskGuard);
 		HookShadowPartnerHighestLevel();
 		HookResManCache(
 			resManCacheExpiry, resManRetainTimeMs, resManNameSpaceCacheTimeMs,

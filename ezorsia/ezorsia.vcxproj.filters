@@ -165,6 +165,7 @@
     <ClInclude Include="NameSpaceStreamingHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="MapleTVMediaHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="MissingSoundHook.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="PetEquipGuard.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="LargePetLayerHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="ShadowPartnerHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="WeatherSystem.h"><Filter>Header Files\Weather</Filter></ClInclude>
@@ -214,6 +215,7 @@
     <ClCompile Include="NameSpaceStreamingHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="MapleTVMediaHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="MissingSoundHook.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="PetEquipGuard.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="LargePetLayerHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="ShadowPartnerHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="WeatherSystem.cpp"><Filter>Source Files\Weather</Filter></ClCompile>
