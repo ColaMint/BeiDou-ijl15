@@ -162,6 +162,7 @@
     <ClInclude Include="Logger.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="ProcessDiagnostics.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="ResManCacheHook.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="NumberedWzMount.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="NameSpaceStreamingHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="MapleTVMediaHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="MissingSoundHook.h"><Filter>Header Files</Filter></ClInclude>
@@ -212,6 +213,7 @@
     <ClCompile Include="Logger.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="ProcessDiagnostics.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="ResManCacheHook.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="NumberedWzMount.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="NameSpaceStreamingHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="MapleTVMediaHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="MissingSoundHook.cpp"><Filter>Source Files</Filter></ClCompile>

@@ -145,7 +145,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 		HookLargePetLayer(largePetBehindEntities, largePetSizeThreshold);
 		HookPetEquipGuard(petEquipMaskGuard);
 		HookShadowPartnerHighestLevel();
-		HookResManCache(
+		HookResourceInitialization(
 			resManCacheExpiry, resManRetainTimeMs, resManNameSpaceCacheTimeMs,
 			Client::debug);
 		Hook_StringPool__GetString(true); //hook stringpool modification //ty !! popcorn //ty darter

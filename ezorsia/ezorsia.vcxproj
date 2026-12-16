@@ -135,6 +135,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClInclude Include="Logger.h" />
     <ClInclude Include="ProcessDiagnostics.h" />
     <ClInclude Include="ResManCacheHook.h" />
+    <ClInclude Include="NumberedWzMount.h" />
     <ClInclude Include="debug.h" />
     <ClInclude Include="hook.h" />
     <ClInclude Include="lamps.h" />
@@ -197,6 +198,9 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClCompile Include="Logger.cpp" />
     <ClCompile Include="ProcessDiagnostics.cpp" />
     <ClCompile Include="ResManCacheHook.cpp" />
+    <ClCompile Include="NumberedWzMount.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="NameSpaceStreamingHook.cpp" />
     <ClCompile Include="MapleTVMediaHook.cpp" />
     <ClCompile Include="MissingSoundHook.cpp" />
