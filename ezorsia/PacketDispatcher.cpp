@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "PacketDispatcher.h"
+#include "PacketDiagnostics.h"
+#include "Logger.h"
 #include "ShopBuyback.h"
 #include "HpMpAlert.h"
 #include "WeatherSystem.h"
@@ -25,6 +27,7 @@ bool HasCharacterData() {
 }
 
 void __fastcall ProcessPacketHook(void* self, void*, CInPacket* packet) {
+    PacketDiagnostics::DispatchScope dispatch(packet);
     if (packet == nullptr) {
         g_processPacket(self, packet);
         return;
@@ -73,5 +76,7 @@ void __fastcall ProcessPacketHook(void* self, void*, CInPacket* packet) {
 } // namespace
 
 void HookPacketDispatcher(bool enable) {
-    Memory::SetHook(enable, reinterpret_cast<void**>(&g_processPacket), ProcessPacketHook);
+    const bool installed = Memory::SetHook(enable, reinterpret_cast<void**>(&g_processPacket), ProcessPacketHook);
+    Logger::WriteFormat("[PacketDiagnostics] dispatcherHook=%s capture=%s maxPacketBytes=65535\r\n",
+        installed ? "OK" : "FAILED", enable && Client::debug ? "ON" : "OFF");
 }

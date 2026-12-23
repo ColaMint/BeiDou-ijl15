@@ -2,6 +2,7 @@
 #include "ExceptionLogger.h"
 #include "Logger.h"
 #include "ProcessDiagnostics.h"
+#include "PacketDiagnostics.h"
 
 #include <dbghelp.h>
 
@@ -407,6 +408,7 @@ void WriteExceptionLog(EXCEPTION_POINTERS* exceptionInfo, const char* source, LO
     WriteFormat(file, "ExceptionID: %ld\r\n", sequence);
     WriteFormat(file, "Thread LastError at dispatch: %lu (0x%08lX)\r\n",
                 threadLastError, threadLastError);
+    PacketDiagnostics::WriteLastReceivedPacket(file);
 
     if (!exceptionInfo || !exceptionInfo->ExceptionRecord) {
         WriteText(file, "Exception information is unavailable.\r\n");
@@ -546,6 +548,7 @@ void WriteFinalErrorDialogMarker() {
             "\r\n*** FINAL ERROR DIALOG: no recent exception on TID=%lu ***\r\n",
             threadId);
     }
+    PacketDiagnostics::WriteLastReceivedPacket(file, true);
     Logger::FlushAndClose(file);
 }
 
@@ -581,6 +584,7 @@ void WriteInitializationStatus(bool topLevelHookInstalled, bool vectoredHandlerI
 
 bool HookExceptionLogger(bool enable) {
 #if defined(_M_IX86)
+    PacketDiagnostics::SetEnabled(enable);
     if (enable) {
         if (!g_dbgHelp) {
             LoadDbgHelp();

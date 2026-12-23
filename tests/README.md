@@ -30,3 +30,24 @@ GetProcAddress 追踪或最终 MSVC 链接，但实际执行了原 DLL 的反序
 中加载并逐行比对全部输出像素，验证高位格式头恢复，同时回归原生 magLevel 图像。
 
 完整验证范围见根目录 `WZ_CANVAS_FORMAT_ANALYSIS.md`。
+
+# 收包诊断测试
+
+快照发布、读写竞争和完整长度检查（macOS/Linux）：
+
+```sh
+clang++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -pthread \
+  tests/PacketSnapshotTests.cpp -o /tmp/ijl15-packet-snapshot-tests
+/tmp/ijl15-packet-snapshot-tests
+```
+
+Windows x86 原生记录与日志检查：先完成一次项目构建，生成 WzLib 头文件，
+再在 x86 Developer Command Prompt 中运行（替换生成头文件的实际目录）：
+
+```bat
+cl /nologo /std:c++17 /EHsc /utf-8 /D_CRT_SECURE_NO_WARNINGS /Iezorsia /I"C:\Temp\BeiDou-ijl15-numbered\WeatherWz" tests\PacketDiagnosticsNativeTests.cpp ezorsia\PacketDiagnostics.cpp ezorsia\Logger.cpp /Fe:C:\Temp\ijl15-packet-diagnostics-tests.exe
+C:\Temp\ijl15-packet-diagnostics-tests.exe
+```
+
+该检查不启动游戏，覆盖包内容复制后原缓冲区被改写、活动读取偏移、跨线程异常、
+C++ 异常展开、空包、无效边界、不可读内存、65535 字节完整输出及重复内容去重。

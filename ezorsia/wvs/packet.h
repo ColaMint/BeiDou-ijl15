@@ -21,6 +21,9 @@ protected:
 public:
     uint16_t Peek2Public() const { return Peek2(); }
     size_t GetOffset() const { return m_uOffset; }
+    size_t GetLength() const { return m_uLength; }
+    size_t GetBufferSize() const { return m_aRecvBuff.GetCount(); }
+    const unsigned char* GetBufferData() const { return static_cast<const unsigned char*>(m_aRecvBuff); }
     void SetOffset(size_t offset) { m_uOffset = offset; }
     bool CanRead(size_t size) const {
         return m_aRecvBuff.GetCount() != 0 && m_uOffset + size <= static_cast<size_t>(m_uLength);
