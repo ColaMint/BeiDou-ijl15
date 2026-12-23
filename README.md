@@ -6,14 +6,20 @@ BeiDou v83 客户端插件。项目基于主分支 v1 继续开发，面向 BeiD
 
 ## 构建
 
-构建环境：
+使用以下 Windows 编译环境：
 
+- Visual Studio 2019，安装“使用 C++ 的桌面开发”工作负载
 - Windows 10 SDK
-- MSVC 平台工具集 v145
-- Visual Studio 的“使用 C++ 的桌面开发”组件
-- PowerShell、MIDL 和 x86 C++ 编译工具
+- MSVC v142（VS 2019）C++ x86/x64 生成工具，项目使用 C++17
+- Windows PowerShell；MIDL 和 C++ 编译器由上述 SDK 和生成工具提供
 
-使用 Visual Studio 打开 `ezorsia.sln`，选择 **Release | Win32** 后生成解决方案。客户端是 32 位程序，不要使用 x64 配置。
+编译步骤：
+
+1. 使用 Visual Studio 打开项目根目录下的 `ezorsia.sln`。
+2. 将解决方案配置设为 **Release**，解决方案平台设为 **x86**（对应项目平台 `Win32`）。客户端是 32 位程序，不要使用 x64 配置。
+3. 在“生成”菜单中选择“生成解决方案”。生成后可在 `out/Release` 目录下找到 `ijl15.dll` 和配置文件。
+
+如使用较新版本的 Visual Studio，请在 Visual Studio Installer 中另外安装 v142 工具集和 Windows 10 SDK，以匹配当前项目配置。
 
 天气模块使用的 WzLib COM 头文件会在预生成事件中通过 MIDL 和 PowerShell 自动生成，不再依赖 Python。构建结果位于：
 
