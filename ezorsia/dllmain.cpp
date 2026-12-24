@@ -20,6 +20,7 @@
 #include "LargePetLayerHook.h"
 #include "PetEquipGuard.h"
 #include "ShadowPartnerHook.h"
+#include "EquipEffectHook.h"
 #include "CanvasFormatHook.h"
 #include "Logger.h"
 #pragma comment(lib, "ws2_32.lib")
@@ -143,6 +144,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 				? nameSpaceStreamingSmallFileCacheMiB : 0));
 		HookMapleTVMedia(disableMapleTVMedia);
 		HookCanvasFormats();
+		HookEquipEffects();
 		HookMissingSoundGuard(skipMissingSounds);
 		HookLargePetLayer(largePetBehindEntities, largePetSizeThreshold);
 		HookPetEquipGuard(petEquipMaskGuard);

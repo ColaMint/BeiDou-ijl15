@@ -184,6 +184,7 @@
     <ClInclude Include="PetEquipGuard.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="LargePetLayerHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="ShadowPartnerHook.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="EquipEffectHook.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="WeatherSystem.h"><Filter>Header Files\Weather</Filter></ClInclude>
     <ClInclude Include="d3d8to9.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="debug.h"><Filter>Header Files\Weather</Filter></ClInclude>
@@ -236,6 +237,7 @@
     <ClCompile Include="PetEquipGuard.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="LargePetLayerHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="ShadowPartnerHook.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="EquipEffectHook.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="WeatherSystem.cpp"><Filter>Source Files\Weather</Filter></ClCompile>
     <ClCompile Include="d3d8to9.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="lamps.cpp"><Filter>Source Files\Weather</Filter></ClCompile>

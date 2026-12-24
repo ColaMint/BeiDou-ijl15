@@ -178,6 +178,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClInclude Include="PetEquipGuard.h" />
     <ClInclude Include="LargePetLayerHook.h" />
     <ClInclude Include="ShadowPartnerHook.h" />
+    <ClInclude Include="EquipEffectHook.h" />
     <ClInclude Include="CanvasFormatHook.h" />
     <ClInclude Include="WzCanvasCodec.h" />
     <ClInclude Include="AutoTypes.h" />
@@ -212,6 +213,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClCompile Include="PetEquipGuard.cpp" />
     <ClCompile Include="LargePetLayerHook.cpp" />
     <ClCompile Include="ShadowPartnerHook.cpp" />
+    <ClCompile Include="EquipEffectHook.cpp" />
     <ClCompile Include="CanvasFormatHook.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
