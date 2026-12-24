@@ -98,18 +98,15 @@ IWzPropertyPtr TryObject(const wchar_t* path) {
 }
 
 void LoadEffect(AvatarEffect& state) {
-    const wchar_t* banks[] = {L"Effect/EquipEff.img", L"Effect/ItemEff.img"};
-    for (const auto bank : banks) {
-        wchar_t path[128];
-        swprintf_s(path, L"%s/%d/effect", bank, state.itemId);
-        state.effect = TryObject(path);
-        if (state.effect) {
-            state.reportedError = false;
-            return;
-        }
+    wchar_t path[128];
+    swprintf_s(path, L"Effect/EquipEff/%d.img", state.itemId);
+    state.effect = TryObject(path);
+    if (state.effect) {
+        state.reportedError = false;
+        return;
     }
     if (!state.reportedError) {
-        Logger::WriteFormat("[EquipEff] item=%d missing modern /effect resource; retry=5s\r\n",
+        Logger::WriteFormat("[EquipEff] item=%d missing equipment effect resource; retry=5s\r\n",
                             state.itemId);
         state.reportedError = true;
     }
@@ -128,8 +125,7 @@ IWzPropertyPtr SelectSequence(AvatarEffect& state, const std::wstring& action,
     IWzPropertyPtr sequence = Property(state.effect, action.c_str());
     selected = action;
     // CMS 230 uses backDefault as a back-facing variant, not an always-on layer.
-    // The CMS 230 metadata aliases ladder/rope to its frames. This fallback
-    // also permits the unexpanded modern source tree to be previewed.
+    // The CMS 230 metadata aliases ladder/rope to its frames.
     if (!sequence && (action == L"ladder" || action == L"rope" ||
                       action == L"ladder2" || action == L"rope2")) {
         selected = L"backDefault";
@@ -363,6 +359,6 @@ bool HookEquipEffects() {
     }
     g_installed = true;
     Logger::WriteFormat("[EquipEff] hooks=OK range=1102097-1103241 migratedEffects=301 "
-                        "banks=EquipEff/ItemEff anchor=character backDefault=back-facing\r\n");
+                        "bank=EquipEff anchor=character backDefault=back-facing\r\n");
     return true;
 }

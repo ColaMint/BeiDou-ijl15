@@ -362,7 +362,7 @@ def main():
         print('Preparing all equipment effects', flush=True)
         effect_source = modern_effect.root.images['ItemEff.img']
         effect_source.parse()
-        effect_root = WzSubProperty('EquipEff.img')
+        effect_root = WzSubProperty('EquipEff')
         for number, item_id in enumerate(inventory['effect_ids'], 1):
             item = WzSubProperty(str(item_id))
             effect = WzSubProperty('effect')
@@ -419,9 +419,12 @@ def main():
             if number % 50 == 0:
                 print('Effect', number, '/', len(inventory['effect_ids']), flush=True)
         fx = clients['Effect.wz']
-        bank = new_image(effect_root, 'EquipEff.img', fx.root, fx)
-        register_dirty(fx, 'EquipEff.img', bank)
-        register_xml(xml_node(bank.root), Path('Effect.wz/EquipEff.img.xml'))
+        directory = fx.root.subdirs.setdefault('EquipEff', WzDirectory('EquipEff', fx.root))
+        for item in effect_root.children():
+            name = item.name + '.img'
+            bank = new_image(item.child('effect'), name, directory, fx)
+            register_dirty(fx, 'EquipEff/' + name, bank)
+            register_xml(xml_node(bank.root), Path('Effect.wz/EquipEff') / (name + '.xml'))
 
         old_strings = clients['String.wz']
         eqp = old_strings.root.images['Eqp.img']
