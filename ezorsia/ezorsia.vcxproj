@@ -127,6 +127,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(Proje
     <ClInclude Include="FixBuddy.h" />
     <ClInclude Include="FixIme.h" />
     <ClInclude Include="HpMpAlert.h" />
+    <ClInclude Include="CashShopPacket.h" />
     <ClInclude Include="PacketDispatcher.h" />
     <ClInclude Include="ShopBuyback.h" />
     <ClInclude Include="WeatherSystem.h" />

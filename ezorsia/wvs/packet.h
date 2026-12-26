@@ -19,6 +19,18 @@ protected:
     }
 
 public:
+    // Caller validates bounds. ZArray owns the copy, including the original frame prefix.
+    void CopyForDispatch(const CInPacket& source, uint16_t opcode) {
+        m_bLoopback = source.m_bLoopback;
+        m_nState = source.m_nState;
+        m_uLength = source.m_uLength;
+        m_uRawSeq = source.m_uRawSeq;
+        m_uDataLen = source.m_uDataLen;
+        m_uOffset = source.m_uOffset;
+        auto* bytes = m_aRecvBuff.Alloc(m_uLength);
+        memcpy(bytes, source.GetBufferData(), m_uLength);
+        memcpy(bytes + m_uOffset, &opcode, sizeof(opcode));
+    }
     uint16_t Peek2Public() const { return Peek2(); }
     size_t GetOffset() const { return m_uOffset; }
     size_t GetLength() const { return m_uLength; }

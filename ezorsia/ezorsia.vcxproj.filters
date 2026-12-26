@@ -169,6 +169,7 @@
     <ClInclude Include="HpMpAlert.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CashShopPacket.h"><Filter>Header Files\Weather</Filter></ClInclude>
     <ClInclude Include="PacketDispatcher.h"><Filter>Header Files\Weather</Filter></ClInclude>
     <ClInclude Include="ShopBuyback.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="ExceptionLogger.h"><Filter>Header Files</Filter></ClInclude>
